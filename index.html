@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100d18">
+<title>Maggisita: La Navidad que Krampus quiso robar</title>
+<meta name="description" content="Una aventura navideña rosa con misterio, minijuegos y terror psicológico. Juega en tu navegador.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <a class="brand" href="#menu" aria-label="Maggisita inicio"><span class="brand-mark">✦</span><span>MAGGISITA <small>LA NAVIDAD QUE KRAMPUS QUISO ROBAR</small></span></a>
+    <div class="top-actions">
+      <button id="soundBtn" class="small-btn" type="button">♫ Sonido: sí</button>
+      <label class="volume-control">Volumen <input id="volume" type="range" min="0" max="100" value="55"></label>
+      <button id="helpBtn" class="small-btn" type="button">Controles</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="menu" class="screen active menu-screen">
+      <div class="menu-copy">
+        <p class="eyebrow">UNA AVENTURA DE TERROR PSICOLÓGICO</p>
+        <h1>La Navidad que<br><em>Krampus quiso robar</em></h1>
+        <p class="intro-copy">Nevaville parecía un cuento de Navidad. Hasta que alguien apagó las luces… y empezó a hablarte desde el otro lado de la pantalla.</p>
+        <div class="form-grid">
+          <label>¿Cómo quieres que te llamemos?<input id="playerName" maxlength="24" value="Estrellita" autocomplete="given-name"></label>
+          <label>Tu palabra para la carta<input id="magicWord" maxlength="60" placeholder="Ej. esperanza, familia, amistad"></label>
+        </div>
+        <label class="wide-label">Un mensaje para Maggisita (opcional)<textarea id="playerMessage" rows="2" maxlength="160" placeholder="Un pensamiento que quieras guardar…"></textarea></label>
+        <div class="sharing-panel">
+          <p class="sharing-title">💌 ¿Quieres enviarle tu recuerdo a Maggisita?</p>
+          <label class="consent-line"><input id="archiveConsent" type="checkbox"><span>Quiero compartir mi apodo, palabra, carta y puntuaciones. Al terminar podré descargar un archivo de recuerdo y enviárselo a Maggisita. Es opcional.</span></label>
+          <p class="sharing-note">El juego no envía datos automáticamente ni guarda recuerdos en un servidor. Si aceptas, al final podrás descargar un archivo y compartirlo en privado. Usa un apodo y no incluyas datos de contacto ni información personal. Esta edición pública no solicita fotografías.</p>
+        </div>
+        <section class="difficulty-picker" aria-labelledby="difficultyTitle">
+          <div class="difficulty-heading"><div><p class="eyebrow">ANTES DE ENTRAR A NEVAVILLE</p><h2 id="difficultyTitle">Elige tu dificultad</h2><p>La decisión cambia la persecución, las oleadas, el tiempo y la frecuencia de los sustos.</p></div><span class="difficulty-current" id="difficultyCurrent">Seleccionada: Navidad Encantada</span></div>
+          <div class="difficulty-options" role="group" aria-label="Selecciona el nivel de dificultad">
+            <button class="difficulty-card" type="button" data-difficulty="easy" aria-pressed="false"><span class="difficulty-icon">🎀</span><b>Navidad Dulcecita</b><small>Más tiempo, pistas y oportunidades. Krampus persigue menos.</small><em>Relajada</em></button>
+            <button class="difficulty-card is-selected" type="button" data-difficulty="normal" aria-pressed="true"><span class="difficulty-icon">❄️</span><b>Navidad Encantada</b><small>Reto equilibrado, persecuciones y sustos ocasionales.</small><em>Normal</em></button>
+            <button class="difficulty-card" type="button" data-difficulty="hard" aria-pressed="false"><span class="difficulty-icon">🌙</span><b>Pesadilla Navideña</b><small>Krampus detecta más, las criaturas avanzan y hay menos tiempo.</small><em>Difícil</em></button>
+            <button class="difficulty-card" type="button" data-difficulty="nightmare" aria-pressed="false"><span class="difficulty-icon">🖤</span><b>Krampus te está mirando</b><small>Persecución intensa, menos oportunidades y sustos más frecuentes.</small><em>Extrema</em></button>
+          </div>
+          <label class="check-label scare-setting"><input id="softScares" type="checkbox"> Reducir destellos y sustos</label>
+          <select id="difficulty" class="difficulty-select-hidden" aria-label="Dificultad"><option value="easy">Navidad Dulcecita</option><option value="normal" selected>Navidad Encantada</option><option value="hard">Pesadilla Navideña</option><option value="nightmare">Krampus te está mirando</option></select>
+        </section>
+        <div class="button-row"><button id="startBtn" class="primary">Comenzar la aventura <span>✦</span></button><button id="customizeBtn" class="secondary">Personalizar avatar</button></div>
+        <p class="privacy-note">Compartir es opcional. Si aceptas, podrás descargar tu recuerdo al terminar; no se sube automáticamente a internet.</p>
+      </div>
+      <div class="menu-art" aria-hidden="true">
+        <div class="art-moon"></div><div class="art-village"><i></i><i></i><i></i></div>
+        <div class="art-tree"><b>✦</b><span>🎀</span></div>
+        <div class="art-mist"></div>
+        <div class="art-krampus"><div class="art-horn left"></div><div class="art-horn right"></div><div class="art-head"><i></i><i></i><b></b><em></em></div><div class="art-body"></div></div>
+        <p class="art-quote">"No cierres el juego.<br>Así no podré encontrarte".</p>
+        <span class="art-caption">NEVAVILLE · 24 DE DICIEMBRE · 23:59</span>
+      </div>
+    </section>
+
+    <section id="cinema" class="screen cinema-screen">
+      <div id="cinemaBackdrop" class="cinema-backdrop scene-village">
+        <div class="cinema-snow"></div><div class="cinema-moon"></div><div class="cinema-tree">🎄</div>
+        <div class="cinema-player" aria-label="Tu personaje"><div class="player-hair-back"></div><div class="player-face"><span class="player-brow"></span><i></i><i></i><b></b></div><div class="player-body"><div class="player-sleeves"></div><div class="player-outfit"></div></div><div class="player-legs"></div></div>
+        <div class="cinema-maggisita" aria-label="Maggisita"><div class="cinema-hair"></div><div class="cinema-face"><span class="cinema-brows"></span><i></i><i></i><b></b></div><div class="cinema-dress"><span class="maggi-neck-fur"></span><span class="maggi-waist-bow">🎀</span><span class="maggi-gold-charm">✧</span></div><div class="maggi-gloves"></div><div class="maggi-boots"><i></i><i></i></div><span class="maggi-ear-bow">🎀</span></div>
+        <div class="cinema-krampus" aria-label="Krampus"><div class="cinema-horns"></div><div class="cinema-monster-head"><i></i><i></i><b></b><em></em></div><div class="cinema-monster-body"></div></div>
+        <div class="cinema-flash"></div>
+      </div>
+      <div class="cinema-vignette"></div>
+      <div class="cinema-topline"><span>MAGGISITA · ARCHIVO DE NEVAVILLE</span><span id="sceneCounter">ESCENA 01 / 05</span></div>
+      <div class="cinema-dialogue"><p id="sceneKicker" class="eyebrow">NOCHEBUENA</p><h2 id="sceneTitle">Una noche perfecta</h2><p id="sceneText">Las luces de Nevaville brillaban sobre la nieve.</p><div class="dialogue-speaker" id="sceneSpeaker">MAGGISITA</div><div class="cinema-actions"><button id="sceneNext" class="primary">Siguiente escena</button><button id="sceneSkip" class="text-button">Saltar esta escena</button></div></div>
+      <div class="cinema-subtitle" id="cinemaSubtitle" aria-live="polite"></div>
+    </section>
+
+    <section id="forest" class="screen game-screen">
+      <div class="game-heading"><div><p class="eyebrow">CAPÍTULO I · SHERIFF FESTIVO / BOSQUE DEL SILENCIO</p><h2>Las campanitas perdidas</h2><p id="forestObjective">Recupera las tres campanitas y escapa por el arco rosa.</p></div><div class="stats"><span>Tiempo <b id="forestTimer">100</b></span><span>Campanas <b id="forestBells">0/3</b></span><span>Oportunidades <b id="forestLives">3</b></span><span>Krampus <b id="forestThreat">Lejos</b></span></div></div>
+      <div class="canvas-frame"><canvas id="forestCanvas" width="960" height="580" aria-label="Bosque nevado interactivo"></canvas><div class="game-whisper" id="forestWhisper"></div><div class="screen-crack" id="forestCrack" aria-hidden="true"></div><div class="mobile-controls"><div class="dpad"><button data-key="ArrowUp">▲</button><div><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div></div><button id="hideTouch" class="hide-button">ESCONDERSE / SALIR</button><button id="runTouch" class="hide-button">CORRER</button></div></div>
+      <div class="controls-line"><span><kbd>W A S D</kbd> / flechas mover</span><span><kbd>SHIFT</kbd> correr</span><span><kbd>E</kbd> esconderse / salir</span><span><kbd>ESPACIO</kbd> llamar a Maggisita</span><button id="leaveHiding" class="small-btn">Salir del escondite</button></div>
+    </section>
+
+    <section id="garden" class="screen game-screen">
+      <div class="game-heading"><div><p class="eyebrow">CAPÍTULO II · EL JARDÍN MALDITO</p><h2>Defiende las flores mágicas</h2><p>Coloca flores en las casillas. Detén a las sombras antes de que crucen el jardín.</p></div><div class="stats"><span>Magia <b id="magicEnergy">80</b></span><span>Tiempo <b id="gardenTimer">45</b></span><span>Corazones <b id="gardenLives">3</b></span></div></div>
+      <div class="garden-layout"><div class="garden-board-wrap"><canvas id="gardenCanvas" width="900" height="510" aria-label="Jardín de defensa por carriles"></canvas><div class="garden-hint" id="gardenHint">Elige una flor y toca una casilla vacía.</div></div><aside class="garden-tools"><h3>Flores mágicas</h3><button class="plant-choice selected" data-plant="rose"><span>🌹</span><b>Rosa de cristal</b><small>Dispara estrellas · 30 magia</small></button><button class="plant-choice" data-plant="sun"><span>🌻</span><b>Girasol navideño</b><small>Genera magia · 25 magia</small></button><button class="plant-choice" data-plant="ice"><span>❄️</span><b>Tulipán helado</b><small>Ralentiza · 35 magia</small></button><button class="plant-choice" data-plant="candy"><span>🍭</span><b>Flor de caramelo</b><small>Resiste ataques · 20 magia</small></button><p class="garden-tip">La Rosa y el Tulipán atacan a todos los enemigos de su carril. El Girasol genera magia y la Flor de Caramelo protege. Puedes colocar varias flores: todas sus habilidades siguen activas.</p></aside></div>
+    </section>
+
+    <section id="memories" class="screen game-screen">
+      <div class="game-heading"><div><p class="eyebrow">CAPÍTULO III · RECUERDOS ROTOS</p><h2>Atrapa los recuerdos</h2><p>Recoge los adornos buenos y evita los que están cubiertos por la sombra.</p></div><div class="stats"><span>Recuerdos <b id="memoryCount">0/8</b></span><span>Tiempo <b id="memoryTimer">40</b></span><span>Vidas <b id="memoryLives">3</b></span></div></div>
+      <div class="canvas-frame memory-frame"><canvas id="memoryCanvas" width="900" height="500" aria-label="Juego de atrapar adornos"></canvas><div class="memory-hint">Mueve el lazo rosa con A/D, flechas o arrastrando el dedo.</div><div class="screen-crack" id="memoryCrack"></div></div>
+      <div class="controls-line"><span><kbd>A / D</kbd> o <kbd>← / →</kbd> moverte</span><span>También puedes arrastrar el lazo con el ratón o el dedo.</span></div>
+    </section>
+
+    <section id="makeup" class="screen makeup-screen">
+      <div class="editor-heading"><p class="eyebrow">CAPÍTULO IV · EL CAMERINO ENCANTADO</p><h2>Prepara tu look de pasarela</h2><p>Combina cabello, maquillaje, ropa y accesorios antes del duelo de estilo.</p></div>
+      <div class="editor-layout"><div class="avatar-preview-card"><div id="avatarPreview" class="avatar-preview"><div class="avatar-hair-back"></div><div class="avatar-neck"></div><div class="avatar-head"><div class="avatar-fringe"></div><div class="avatar-brows"></div><div class="avatar-eyes"><i></i><i></i></div><div class="avatar-blush"><i></i><i></i></div><div class="avatar-lips"></div></div><div class="avatar-body"><div class="avatar-arms"></div><div class="avatar-outfit"></div></div><div class="avatar-legs"></div><div class="avatar-bow">🎀</div></div><p>Tu avatar personalizable · Maggisita conserva su apariencia propia y siempre te acompaña como personaje independiente.</p></div>
+        <div class="editor-controls"><div class="editor-section"><h3>Color de cabello</h3><div id="hairSwatches" class="swatches"></div><div class="chip-row"><button data-hair-style="long" class="chip selected">Largo</button><button data-hair-style="wavy" class="chip">Ondulado</button><button data-hair-style="bob" class="chip">Media melena</button><button data-hair-style="up" class="chip">Recogido</button><button data-hair-style="short" class="chip">Corto</button></div></div>
+          <div class="editor-section"><h3>Maquillaje</h3><label>Sombra<select id="eyeShadow"><option value="#c38bbd">Rosa malva</option><option value="#9b83c9">Lila</option><option value="#79a9c4">Azul hielo</option><option value="#d6b365">Dorado</option><option value="#a84b68">Vino</option><option value="#f08ab4">Rosa chicle</option></select></label><label>Labial<select id="lipstick"><option value="#a84467">Vino</option><option value="#e879a8">Rosa</option><option value="#c83f61">Cereza</option><option value="#9d6a9d">Malva</option><option value="#d58b82">Durazno</option><option value="#7b3d67">Ciruela</option></select></label><label>Rubor<select id="blushColor"><option value="#ec91ae">Rosa suave</option><option value="#d77b87">Durazno</option><option value="#c17ba9">Malva</option><option value="#efb0bd">Rosa claro</option></select></label></div>
+          <div class="editor-section"><h3>Ropa</h3><div class="chip-row"><button data-clothes="#ee9bc4" class="chip selected">Vestido rosa</button><button data-clothes="#ad9bd8" class="chip">Lila</button><button data-clothes="#f0eaf2" class="chip">Nieve</button><button data-clothes="#9a294b" class="chip">Rojo</button><button data-clothes="#7baeb5" class="chip">Hielo</button><button data-clothes="#d5b46d" class="chip">Champán</button><button data-clothes="#343443" class="chip">Gótico</button></div></div>
+          <div class="editor-section"><h3>Accesorios</h3><div class="chip-row"><button data-accessory="🎀" class="chip selected">Moño</button><button data-accessory="👑" class="chip">Corona</button><button data-accessory="✨" class="chip">Estrellas</button><button data-accessory="❄️" class="chip">Copos</button><button data-accessory="🦋" class="chip">Mariposa</button></div></div>
+          <button id="enterRunway" class="primary wide-button">Entrar a la pasarela ✨</button><button id="editorBack" class="text-button editor-back">Guardar look y volver al menú</button></div></div>
+    </section>
+
+    <section id="runway" class="screen runway-screen">
+      <div class="editor-heading"><p class="eyebrow">GRAN FINAL · DESFILE DE MEDIANOCHE</p><h2>Tu estilo contra Krampus</h2><p>Obedece la indicación antes de que termine el compás. ¡La pasarela también es un duelo!</p></div>
+      <div class="runway-stage"><div class="runway-crowd">✦　✧　✦　✧　✦　✧　✦　✧　✦</div><div class="runway-spotlight"></div><div class="runway-floor"></div><div id="runwayYou" class="runway-doll">🎀</div><div class="runway-maggi cinema-maggisita" aria-label="Maggisita, presentadora"><div class="cinema-hair"></div><div class="cinema-face"><span class="cinema-brows"></span><i></i><i></i><b></b></div><div class="cinema-dress"><span class="maggi-neck-fur"></span><span class="maggi-waist-bow">🎀</span><span class="maggi-gold-charm">✧</span></div><div class="maggi-gloves"></div><div class="maggi-boots"><i></i><i></i></div><span class="maggi-ear-bow">🎀</span></div><div class="runway-beast"><div class="beast-horns"></div><div class="beast-face"><i></i><i></i><b></b></div><div class="beast-torso"></div><span>KRAMPUS</span></div><div id="runwayPrompt" class="runway-prompt">PREPÁRATE PARA EL DESFILE</div><div class="runway-score"><span>Tu puntuación <b id="youScore">0</b></span><span>Krampus <b id="krampusScore">0</b></span><span>Ronda <b id="runwayRound">0/5</b></span></div></div>
+      <div class="runway-buttons"><button data-pose="left" class="secondary">← Giro</button><button data-pose="pose" class="primary">✧ Pose</button><button data-pose="right" class="secondary">Giro →</button><button data-pose="walk" class="secondary">Caminar</button></div><p id="runwayFeedback" class="runway-feedback" aria-live="polite"></p>
+    </section>
+
+    <section id="ending" class="screen ending-screen">
+      <div class="ending-sky-snow" aria-hidden="true"></div><div class="ending-stars">✦　✧　✦　✧　✦</div><div class="ending-tree">🎄</div>
+      <p class="eyebrow">NEVAVILLE VUELVE A BRILLAR</p><h2>¡Salvaste la Navidad!</h2>
+      <p id="endingText">Las luces regresaron a la villa.</p>
+      <div class="ending-cast"><span>🎀 MAGGISITA</span><span>✦</span><span>KRAMPUS DERROTADO</span></div>
+      <button id="getLetter" class="primary">Recibir mi carta mágica 💌</button>
+    </section>
+
+    <section id="letter" class="screen letter-screen">
+      <div class="letter-stage" id="letterStage">
+        <div class="letter-stage-snow"></div><div class="letter-stage-moon"></div><div class="letter-stage-tree">🎄</div>
+        <div class="letter-stage-branch"><span>✦</span><span>❄</span><span>✧</span></div>
+        <div class="letter-stage-player cinema-player" aria-label="Tu personaje"><div class="player-hair-back"></div><div class="player-face"><span class="player-brow"></span><i></i><i></i><b></b></div><div class="player-body"><div class="player-sleeves"></div><div class="player-outfit"></div></div><div class="player-legs"></div></div>
+        <div class="letter-stage-maggi cinema-maggisita" aria-label="Maggisita"><div class="cinema-hair"></div><div class="cinema-face"><span class="cinema-brows"></span><i></i><i></i><b></b></div><div class="cinema-dress"><span class="maggi-neck-fur"></span><span class="maggi-waist-bow">🎀</span><span class="maggi-gold-charm">✧</span></div><div class="maggi-gloves"></div><div class="maggi-boots"><i></i><i></i></div><span class="maggi-ear-bow">🎀</span></div>
+        <div class="letter-drop-envelope" id="letterEnvelope"><span class="letter-drop-heart">♥</span><b id="letterName">Estrellita</b><small>UN REGALITO PARA TI</small><span class="letter-drop-seal">✦</span></div>
+        <div class="letter-stage-dialogue" id="letterStageDialogue">Maggisita: "Este regalito lo hice especialmente para ti. Espero que te guste muchísimo."</div>
+      </div>
+      <article class="letter-paper" id="letterPaper">
+        <div class="letter-corner corner-one">✧ ❄</div><div class="letter-corner corner-two">❄ ✧</div>
+        <div class="letter-ornament">✧　❄　♡　❄　✧</div><p class="eyebrow">UN RECUERDO DE NEVAVILLE</p>
+        <h2>Para <span id="letterPaperName">una estrellita especial</span></h2>
+        <div class="letter-crystal-row">✧　✿　❄　✿　✧</div>
+        <div id="letterText" class="letter-text"></div>
+        <div class="letter-signature">Con cariño, un poquito de nieve y muchísima brillantina,<br><b>Tu amiga, Maggisita 🎀</b></div>
+        <p id="archiveStatus" class="archive-status" role="status">Tu carta se queda en este dispositivo.</p>
+        <div class="letter-actions">
+          <button id="downloadLetter" class="secondary" type="button">Guardar texto (.txt)</button>
+          <button id="downloadLetterImage" class="secondary" type="button">Guardar imagen (.png)</button>
+          <button id="downloadLetterPdf" class="primary" type="button">Imprimir / guardar PDF</button>
+          <button id="continueGift" class="primary" type="button">Abrir mi regalo final 🎁</button>
+          <button id="downloadPlayerRecord" class="secondary" hidden>Descargar recuerdo para enviar a Maggisita (.json)</button>
+          <button id="replay" class="text-button" type="button">Volver a jugar</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="gift" class="screen gift-screen">
+      <div class="gift-scene" id="giftScene">
+        <div class="gift-snow"></div><div class="gift-night-moon"></div><div class="gift-village-lights"></div><div class="gift-footprints" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="gift-tree">🎄<span class="gift-tree-star">✦</span></div><div class="gift-heart-stars">✦　♡　✦</div>
+        <div class="gift-branch"></div><div class="gift-box" id="giftBox"><div class="gift-box-lid"></div><div class="gift-box-ribbon"></div><span>🎀</span><small>✦ ♡ ✦</small></div>
+        <div class="gift-player cinema-player" id="giftPlayer" aria-label="Tu personaje"><div class="player-hair-back"></div><div class="player-face"><span class="player-brow"></span><i></i><i></i><b></b></div><div class="player-body"><div class="player-sleeves"></div><div class="player-outfit"></div></div><div class="player-legs"></div></div>
+        <div class="gift-maggi cinema-maggisita" id="giftMaggi" aria-label="Maggisita"><div class="cinema-hair"></div><div class="cinema-face"><span class="cinema-brows"></span><i></i><i></i><b></b></div><div class="cinema-dress"><span class="maggi-neck-fur"></span><span class="maggi-waist-bow">🎀</span><span class="maggi-gold-charm">✧</span></div><div class="maggi-gloves"></div><div class="maggi-boots"><i></i><i></i></div><span class="maggi-ear-bow">🎀</span></div>
+        <div class="gift-krampus" id="giftKrampus"><div class="gift-krampus-horns"></div><div class="gift-krampus-face"><i></i><i></i><b></b></div><span>KRAMPUS</span></div>
+        <div class="gift-dialogue" id="giftDialogue" aria-live="polite"><b>ÁRBOL MÁGICO</b><span>Maggisita... gracias por proteger nuestra Navidad. Y gracias a ti, <strong id="giftPlayerName">Estrellita</strong>, nuestra nueva estrellita, por ayudarla.</span></div>
+        <div class="gift-choices" id="giftChoices" hidden><p>Maggisita se acerca con una sonrisa. ¿Cómo quieres celebrar?</p><button id="hugChoice" class="primary" type="button">Dar un abrazo 💗</button><button id="cheerChoice" class="secondary" type="button">Celebrar a su lado ✨</button></div>
+        <div class="gift-final-message" id="giftFinalMessage" hidden><h2>Gracias por salvar la Navidad de Maggisita.</h2><p>Hecho con muchísimo cariño por Maggisita. 🎀</p><p>Ojalá nunca te falten motivos para sonreír, personas bonitas a tu lado y pequeños momentos que hagan brillar tu corazón. Feliz Navidad.</p><button id="giftFinish" class="primary" type="button">Volver a Nevaville</button></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="scareOverlay" class="scare-overlay" aria-hidden="true"><div class="scare-vignette"></div><div class="scare-krampus"><div class="scare-horns"></div><div class="scare-face"><i></i><i></i><b></b><em></em></div><div class="scare-fur"></div></div><div class="crack-lines"></div><p>TE ESTOY VIENDO</p></div>
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button id="closeModal" class="modal-close" aria-label="Cerrar">×</button><p class="eyebrow">CONTROLES</p><h2 id="modalTitle">Cómo jugar</h2><p><b>Bosque:</b> WASD/flechas para moverte, SHIFT para correr y E para entrar o salir de escondites. Acércate a las campanas para recogerlas.</p><p><b>Jardín:</b> selecciona una flor y toca una casilla vacía para colocarla. Las flores atacan automáticamente.</p><p><b>Recuerdos:</b> mueve el lazo con A/D, flechas o arrastrándolo para atrapar adornos buenos.</p><p><b>Pasarela:</b> pulsa el movimiento indicado en pantalla antes de que cambie la ronda.</p><p>El sonido se activa después de pulsar Comenzar. Puedes bajar el volumen o reducir los destellos cuando quieras.</p><button id="modalOk" class="primary">Entendido</button></div></div>
+  <footer>MAGGISITA · UNA NAVIDAD ROSA, UN SECRETO OSCURO Y UNA HISTORIA PARA RECORDAR.</footer>
+</div>
+<script src="js/game.js"></script>
+</body>
+</html>
